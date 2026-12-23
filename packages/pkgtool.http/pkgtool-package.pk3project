@@ -1,0 +1,633 @@
+{
+  "schema": "pkgtool.package/v1",
+  "id": "pkgtool.http",
+  "version": "0.1.0",
+  "license": "LicenseRef-Proprietary",
+  "kind": "native",
+  "packageType": "object-repository",
+  "description": "Header-only HTTP provider implementation with schema registration, exact/template/wildcard/regex routes, multipart and chunked requests, route limits and cooperative cancellation, TLS, keep-alive, file transfer, cookies, CORS, asynchronous handler workers, self-owned HTTP/2 transport and server push. Applications consume the manager capability; the complete server graph is a provider interface.",
+  "linkLibraries": [
+    "pthread",
+    "ssl",
+    "crypto"
+  ],
+  "tags": [
+    "http",
+    "https",
+    "application",
+    "server",
+    "schema",
+    "routing",
+    "wildcard",
+    "regex",
+    "multipart",
+    "timeout",
+    "cancellation",
+    "keep-alive",
+    "file-transfer",
+    "handler-worker-pool",
+    "session",
+    "stream",
+    "alpn",
+    "http2",
+    "hpack",
+    "extended-connect",
+    "websocket",
+    "server-push"
+  ],
+  "compatibility": {
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "abi": "c11"
+  },
+  "author": "",
+  "homepage": "",
+  "objects": [
+    {
+      "id": "pkgtool.http.argument",
+      "struct": "pkgtool_http_argument",
+      "description": "Handler argument value ABI owned by the caller.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_argument_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/pkgtool_http_argument.h",
+          "target": "include/pkgtool_http_argument.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/pkgtool_http_argument.h",
+          "target": "include/pkgtool_http_argument.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.field-rule",
+      "struct": "pkgtool_http_field_rule",
+      "description": "Request and response field binding descriptor.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_field_rule_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/pkgtool_http_field_rule.h",
+          "target": "include/pkgtool_http_field_rule.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/pkgtool_http_field_rule.h",
+          "target": "include/pkgtool_http_field_rule.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.registration",
+      "struct": "pkgtool_http_registration",
+      "description": "Complete route registration and handler ABI.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_registration_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/pkgtool_http_registration.h",
+          "target": "include/pkgtool_http_registration.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/pkgtool_http_registration.h",
+          "target": "include/pkgtool_http_registration.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.status",
+      "struct": "pkgtool_http_status",
+      "description": "Handler-selected HTTP status and request control accessor.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_status_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/pkgtool_http_status.h",
+          "target": "include/pkgtool_http_status.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/pkgtool_http_status.h",
+          "target": "include/pkgtool_http_status.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.cookie",
+      "struct": "http_cookie",
+      "description": "Caller-owned cookie key/value collection.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_cookie_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_cookie.h",
+          "target": "include/http_cookie.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_cookie.h",
+          "target": "include/http_cookie.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.cors",
+      "struct": "http_cors",
+      "description": "Caller-owned CORS policy value object.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_cors_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_cors.h",
+          "target": "include/http_cors.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_cors.h",
+          "target": "include/http_cors.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.file",
+      "struct": "http_file",
+      "description": "Heap-owned temporary sharded file object.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_file_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_file.h",
+          "target": "include/http_file.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_file.h",
+          "target": "include/http_file.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.file-pool",
+      "struct": "http_file_pool",
+      "description": "Temporary file cache pool used by HTTP request and response files.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_file_pool_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_file_pool.h",
+          "target": "include/http_file_pool.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_file_pool.h",
+          "target": "include/http_file_pool.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.header",
+      "struct": "http_header",
+      "description": "Ordered HTTP header collection.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_header_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_header.h",
+          "target": "include/http_header.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_header.h",
+          "target": "include/http_header.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.multipart-form",
+      "struct": "http_multipart_form",
+      "description": "Parsed multipart/form-data collection.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_multipart_form_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_multipart_form.h",
+          "target": "include/http_multipart_form.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_multipart_form.h",
+          "target": "include/http_multipart_form.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.part",
+      "struct": "http_part",
+      "description": "Caller-owned multipart part value object.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_part_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_part.h",
+          "target": "include/http_part.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_part.h",
+          "target": "include/http_part.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.request-control",
+      "struct": "http_request_control",
+      "description": "Request cancellation and timeout control object.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_request_control_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_request_control.h",
+          "target": "include/http_request_control.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_request_control.h",
+          "target": "include/http_request_control.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http.extended-connect-registration",
+      "struct": "http_extended_connect_registration",
+      "description": "HTTP/2 extended CONNECT registration ABI.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_extended_connect_registration_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "group": "provider",
+          "header": "include/http_extended_connect_registration.h",
+          "target": "include/http_extended_connect_registration.h",
+          "interfaceOnly": true,
+          "sourceInterface": false,
+          "supportContract": true
+        }
+      ],
+      "files": [
+        {
+          "path": "include/http_extended_connect_registration.h",
+          "target": "include/http_extended_connect_registration.h",
+          "role": "support-header"
+        }
+      ]
+    },
+    {
+      "id": "pkgtool.http",
+      "struct": "http_server",
+      "description": "Header-only caller-owned HTTP server object owning listener, routes, exchanges and TLS.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "group": "provider",
+          "header": "include/http_server.h",
+          "target": "include/http_server.h",
+          "interfaceOnly": true,
+          "sourceInterface": false
+        }
+      ],
+      "files": [
+        {
+          "path": "internal/pkgtool_http_runtime.h",
+          "target": "internal/pkgtool_http_runtime.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/storage/config/http_file_cache_config.h",
+          "target": "internal/storage/config/http_file_cache_config.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/storage/http_file_page.h",
+          "target": "internal/storage/http_file_page.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/storage/http_file_page_table.h",
+          "target": "internal/storage/http_file_page_table.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/storage/http_file_slab.h",
+          "target": "internal/storage/http_file_slab.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/storage/http_memory_slab.h",
+          "target": "internal/storage/http_memory_slab.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/storage/http_slab_allocator.h",
+          "target": "internal/storage/http_slab_allocator.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/include/pkgtool_http_message_field.h",
+          "target": "internal/message/include/pkgtool_http_message_field.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/include/pkgtool_http_message_request.h",
+          "target": "internal/message/include/pkgtool_http_message_request.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/include/pkgtool_http_message_response.h",
+          "target": "internal/message/include/pkgtool_http_message_response.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/internal/pkgtool_http_message.h",
+          "target": "internal/message/internal/pkgtool_http_message.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/internal/pkgtool_http_message_response_entry.h",
+          "target": "internal/message/internal/pkgtool_http_message_response_entry.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/internal/pkgtool_http_message_response_output.h",
+          "target": "internal/message/internal/pkgtool_http_message_response_output.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/internal/pkgtool_http_message_route.h",
+          "target": "internal/message/internal/pkgtool_http_message_route.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/internal/pkgtool_http_message_route_registry.h",
+          "target": "internal/message/internal/pkgtool_http_message_route_registry.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/message/internal/pkgtool_http_message_type_info.h",
+          "target": "internal/message/internal/pkgtool_http_message_type_info.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/config/pkgtool_http_server_config.h",
+          "target": "internal/server/config/pkgtool_http_server_config.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_route.h",
+          "target": "internal/server/internal/http_route.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_frame.h",
+          "target": "internal/server/internal/http2_frame.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_frame_parser.h",
+          "target": "internal/server/internal/http2_frame_parser.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_settings.h",
+          "target": "internal/server/internal/http2_settings.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_stream.h",
+          "target": "internal/server/internal/http2_stream.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_connection.h",
+          "target": "internal/server/internal/http2_connection.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_hpack_static_table.h",
+          "target": "internal/server/internal/http2_hpack_static_table.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_hpack_dynamic_table.h",
+          "target": "internal/server/internal/http2_hpack_dynamic_table.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_hpack_huffman.h",
+          "target": "internal/server/internal/http2_hpack_huffman.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_hpack_decoder.h",
+          "target": "internal/server/internal/http2_hpack_decoder.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_hpack_encoder.h",
+          "target": "internal/server/internal/http2_hpack_encoder.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_response_sink.h",
+          "target": "internal/server/internal/http2_response_sink.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http2_server_session.h",
+          "target": "internal/server/internal/http2_server_session.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_exchange.h",
+          "target": "internal/server/internal/http_exchange.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_extended_connect_entry.h",
+          "target": "internal/server/internal/http_extended_connect_entry.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_handler_job.h",
+          "target": "internal/server/internal/http_handler_job.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_handler_pool.h",
+          "target": "internal/server/internal/http_handler_pool.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_path_parameter.h",
+          "target": "internal/server/internal/http_path_parameter.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_protocol_provider.h",
+          "target": "internal/server/internal/http_protocol_provider.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_protocol_registry.h",
+          "target": "internal/server/internal/http_protocol_registry.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_request_context.h",
+          "target": "internal/server/internal/http_request_context.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_session.h",
+          "target": "internal/server/internal/http_session.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_server_cleanup_job.h",
+          "target": "internal/server/internal/http_server_cleanup_job.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_server_subsystem.h",
+          "target": "internal/server/internal/http_server_subsystem.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_tls_context.h",
+          "target": "internal/server/internal/http_tls_context.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/server/internal/http_tls_session.h",
+          "target": "internal/server/internal/http_tls_session.h",
+          "role": "private-header"
+        }
+      ],
+      "requires": [
+        {
+          "interface": "pkgtool_network_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "provider": "pkgtool.network@0.1.0"
+        },
+        {
+          "interface": "pkgtool_json_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "provider": "pkgtool.json@0.1.0"
+        }
+      ]
+    }
+  ],
+  "revision": 2,
+  "configuration": {
+    "schema": "pkgtool.package-configuration/v1",
+    "source": "kconfig-subset",
+    "sourceFile": "",
+    "header": "include/pkgtool_config/pkgtool.http.h",
+    "options": []
+  }
+}

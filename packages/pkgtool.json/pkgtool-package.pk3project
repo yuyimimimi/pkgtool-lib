@@ -1,0 +1,58 @@
+{
+  "schema": "pkgtool.package/v1",
+  "id": "pkgtool.json",
+  "version": "0.1.0",
+  "license": "LicenseRef-Proprietary",
+  "kind": "native",
+  "packageType": "object-repository",
+  "description": "Header-only deterministic JSON token interpreter for bounded native configuration.",
+  "tags": [
+    "json",
+    "parser",
+    "interpreter",
+    "configuration",
+    "header-only",
+    "c11"
+  ],
+  "compatibility": {
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "abi": "c11"
+  },
+  "author": "",
+  "homepage": "",
+  "objects": [
+    {
+      "id": "pkgtool.json",
+      "struct": "pkgtool_json",
+      "description": "Bounded JSON token interpreter used to parse server configuration.",
+      "interfaces": [
+        {
+          "id": "pkgtool_json_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "group": "public",
+          "header": "include/pkgtool_json.h",
+          "target": "include/pkgtool_json.h",
+          "interfaceOnly": true,
+          "sourceInterface": false
+        }
+      ],
+      "files": [],
+      "requires": []
+    }
+  ],
+  "configuration": {
+    "schema": "pkgtool.package-configuration/v1",
+    "source": "kconfig-subset",
+    "sourceFile": "",
+    "header": "include/pkgtool_config/pkgtool.json.h",
+    "options": []
+  }
+}

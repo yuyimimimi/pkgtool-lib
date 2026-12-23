@@ -1,0 +1,142 @@
+{
+  "schema": "pkgtool.package/v1",
+  "id": "pkgtool.network",
+  "version": "0.1.0",
+  "license": "LicenseRef-Proprietary",
+  "kind": "native",
+  "packageType": "subsystem",
+  "description": "Platform-neutral TCP/UDP subsystem with a Linux epoll reactor for listeners and accepted connections, worker-backed client/UDP paths and CPU affinity binding.",
+  "linkLibraries": [
+    "pthread"
+  ],
+  "tags": [
+    "network",
+    "socket",
+    "transport",
+    "tcp",
+    "udp",
+    "epoll",
+    "reactor",
+    "nonblocking",
+    "affinity",
+    "cpu"
+  ],
+  "compatibility": {
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "abi": "c11"
+  },
+  "author": "",
+  "homepage": "",
+  "objects": [
+    {
+      "id": "pkgtool.network",
+      "struct": "pkgtool_network",
+      "description": "Platform-neutral TCP and UDP network subsystem contract with a Linux-compatible implementation.",
+      "interfaces": [
+        {
+          "id": "pkgtool_network_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "group": "public",
+          "header": "include/pkgtool_network_port_0.1.0.h",
+          "target": "include/pkgtool_network_port_0.1.0.h",
+          "interfaceOnly": true,
+          "sourceInterface": true
+        }
+      ],
+      "files": [
+        {
+          "path": "config/pkgtool_network_config.h",
+          "target": "include/pkgtool.network/config/pkgtool_network_config.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/thread_slot.h",
+          "target": "include/pkgtool.network/internal/thread_slot.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/thread_pool.h",
+          "target": "include/pkgtool.network/internal/thread_pool.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/connection_slot.h",
+          "target": "include/pkgtool.network/internal/connection_slot.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/connection_pool.h",
+          "target": "include/pkgtool.network/internal/connection_pool.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/network_config.h",
+          "target": "include/pkgtool.network/internal/network_config.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/connection_record.h",
+          "target": "include/pkgtool.network/internal/connection_record.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/listener_record.h",
+          "target": "include/pkgtool.network/internal/listener_record.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/datagram_record.h",
+          "target": "include/pkgtool.network/internal/datagram_record.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/network_write_block.h",
+          "target": "include/pkgtool.network/internal/network_write_block.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/network_reactor.h",
+          "target": "include/pkgtool.network/internal/network_reactor.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/network.h",
+          "target": "include/pkgtool.network/internal/network.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/network_subsystem.h",
+          "target": "include/pkgtool.network/internal/network_subsystem.h",
+          "role": "private-header"
+        },
+        {
+          "path": "src/pkgtool_network.c",
+          "target": "src/pkgtool_network.c",
+          "role": "source"
+        }
+      ],
+      "requires": [],
+      "global_instance": {
+        "id": "pkgtool.network.global",
+        "variable": "pkgtool_network",
+        "init": "pkgtool_network_init",
+        "release": "pkgtool_network_release",
+        "exit": "pkgtool_network_release"
+      }
+    }
+  ],
+  "configuration": {
+    "schema": "pkgtool.package-configuration/v1",
+    "source": "kconfig-subset",
+    "sourceFile": "",
+    "header": "include/pkgtool_config/pkgtool.network.h",
+    "options": []
+  }
+}

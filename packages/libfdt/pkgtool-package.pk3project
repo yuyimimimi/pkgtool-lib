@@ -1,0 +1,112 @@
+{
+  "schema": "pkgtool.package/v1",
+  "id": "libfdt",
+  "version": "0.1.0",
+  "license": "BSD-2-Clause OR GPL-2.0-or-later",
+  "kind": "native",
+  "packageType": "object-repository",
+  "description": "Pkgtool wrapper for upstream libfdt 1.8.1 from the DTC repository. Provides flattened device tree parsing and manipulation APIs.",
+  "tags": [
+    "external",
+    "device-tree",
+    "fdt",
+    "libfdt"
+  ],
+  "author": "Devicetree.org DTC maintainers",
+  "homepage": "https://git.kernel.org/pub/scm/utils/dtc/dtc.git",
+  "objects": [
+    {
+      "id": "libfdt",
+      "struct": "fdt_header",
+      "description": "Upstream libfdt C API for validating, traversing, reading, and manipulating flattened device tree blobs.",
+      "interfaces": [
+        {
+          "id": "libfdt.api",
+          "version": "1",
+          "kind": "service",
+          "group": "public",
+          "header": "include/libfdt.h",
+          "target": "include/libfdt.h",
+          "interfaceOnly": true,
+          "sourceInterface": false
+        }
+      ],
+      "files": [
+        {
+          "path": "src/fdt.c",
+          "target": "src/fdt.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_ro.c",
+          "target": "src/fdt_ro.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_wip.c",
+          "target": "src/fdt_wip.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_sw.c",
+          "target": "src/fdt_sw.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_rw.c",
+          "target": "src/fdt_rw.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_strerror.c",
+          "target": "src/fdt_strerror.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_empty_tree.c",
+          "target": "src/fdt_empty_tree.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_addresses.c",
+          "target": "src/fdt_addresses.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_overlay.c",
+          "target": "src/fdt_overlay.c",
+          "role": "source"
+        },
+        {
+          "path": "src/fdt_check.c",
+          "target": "src/fdt_check.c",
+          "role": "source"
+        },
+        {
+          "path": "src/libfdt_internal.h",
+          "target": "src/libfdt_internal.h",
+          "role": "private-header"
+        },
+        {
+          "path": "include/fdt.h",
+          "target": "include/fdt.h",
+          "role": "private-header"
+        },
+        {
+          "path": "include/libfdt_env.h",
+          "target": "include/libfdt_env.h",
+          "role": "private-header"
+        }
+      ],
+      "requires": []
+    }
+  ],
+  "configuration": {
+    "schema": "pkgtool.package-configuration/v1",
+    "source": "kconfig-subset",
+    "sourceFile": "",
+    "header": "include/pkgtool_config/libfdt.h",
+    "options": []
+  },
+  "revision": 2
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "pkgtool.package/v1",
+  "id": "k210.boot",
+  "version": "0.1.0",
+  "license": "MIT",
+  "kind": "native",
+  "packageType": "subsystem",
+  "description": "K210 riscv_64 启动代码（.data/.bss 初始化、hart 停放）与 newlib 桩函数。移植自 test1/arch/riscv_64。",
+  "tags": [],
+  "author": "",
+  "homepage": "",
+  "objects": [
+    {
+      "id": "k210.boot",
+      "struct": "k210_boot",
+      "description": "K210 riscv_64 启动代码（.data/.bss 初始化、hart 停放）与 newlib 桩函数。移植自 test1/arch/riscv_64。",
+      "interfaces": [
+        {
+          "id": "k210.boot.api",
+          "version": "1",
+          "kind": "service",
+          "group": "public",
+          "header": "include/k210.boot/subsystem.h",
+          "target": "include/k210.boot/subsystem.h",
+          "interfaceOnly": true,
+          "sourceInterface": true
+        }
+      ],
+      "files": [
+        {
+          "path": "src/k210_boot.c",
+          "target": "src/k210_boot.c",
+          "role": "source"
+        }
+      ],
+      "requires": [],
+      "global_instance": {
+        "id": "k210.boot.global",
+        "variable": "k210_boot",
+        "init": "k210_boot_init",
+        "release": "k210_boot_release",
+        "exit": "k210_boot_release"
+      }
+    }
+  ],
+  "configuration": {
+    "schema": "pkgtool.package-configuration/v1",
+    "source": "kconfig-subset",
+    "sourceFile": "",
+    "header": "include/pkgtool_config/k210.boot.h",
+    "options": []
+  }
+}

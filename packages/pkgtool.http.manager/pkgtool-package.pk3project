@@ -1,0 +1,183 @@
+{
+  "schema": "pkgtool.package/v1",
+  "id": "pkgtool.http.manager",
+  "version": "0.1.0",
+  "license": "LicenseRef-Proprietary",
+  "kind": "native",
+  "packageType": "subsystem",
+  "description": "Unique application-facing HTTP capability manager that owns named pkgtool.http servers and pointer-stable outbound transport connection slots behind a lightweight public façade.",
+  "linkLibraries": [
+    "pthread"
+  ],
+  "tags": [
+    "http",
+    "server-manager",
+    "named-server",
+    "connection-slot",
+    "subsystem"
+  ],
+  "compatibility": {
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "abi": "c11"
+  },
+  "author": "",
+  "homepage": "",
+  "objects": [
+    {
+      "id": "pkgtool.http.manager",
+      "struct": "http_server_manager_instance",
+      "description": "Unique bounded named server registry.",
+      "interfaces": [
+        {
+          "id": "pkgtool_http_server_manager_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "group": "public",
+          "header": "include/http_server_manager.h",
+          "target": "include/http_server_manager.h",
+          "interfaceOnly": true,
+          "sourceInterface": true
+        }
+      ],
+      "files": [
+        {
+          "path": "config/http_server_manager_config.h",
+          "target": "include/pkgtool_http_server_manager/config/http_server_manager_config.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/http_server_manager_entry.h",
+          "target": "include/pkgtool_http_server_manager/internal/http_server_manager_entry.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/http_server_manager_instance.h",
+          "target": "include/pkgtool_http_server_manager/internal/http_server_manager_instance.h",
+          "role": "private-header"
+        },
+        {
+          "path": "internal/pkgtool_http_connection.h",
+          "target": "include/pkgtool_http_server_manager/internal/pkgtool_http_connection.h",
+          "role": "private-header"
+        },
+        {
+          "path": "src/http_server_manager.c",
+          "target": "src/http_server_manager.c",
+          "role": "source"
+        }
+      ],
+      "requires": [
+        {
+          "interface": "pkgtool_http_argument_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_field_rule_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_registration_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_status_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_cookie_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_cors_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_file_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_file_pool_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_header_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_multipart_form_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_part_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_request_control_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_extended_connect_registration_contract_0.1.0",
+          "version": "0.1.0",
+          "kind": "support",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_http_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "provider": "pkgtool.http@0.1.0"
+        },
+        {
+          "interface": "pkgtool_network_port_0.1.0",
+          "version": "0.1.0",
+          "kind": "service",
+          "provider": "pkgtool.network@0.1.0"
+        }
+      ],
+      "global_instance": {
+        "id": "pkgtool.http.manager.global",
+        "variable": "pkgtool_http_manager",
+        "init": "pkgtool_http_manager_init",
+        "release": "pkgtool_http_manager_release",
+        "exit": "pkgtool_http_manager_release"
+      }
+    }
+  ],
+  "configuration": {
+    "schema": "pkgtool.package-configuration/v1",
+    "source": "kconfig-subset",
+    "sourceFile": "",
+    "header": "include/pkgtool_config/pkgtool.http.manager.h",
+    "options": []
+  }
+}
