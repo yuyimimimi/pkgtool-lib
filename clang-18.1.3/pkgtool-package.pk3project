@@ -1,0 +1,48 @@
+{
+  "schema": "pkgtool.package/v1",
+  "id": "clang",
+  "version": "18.1.3",
+  "license": "Apache-2.0 WITH LLVM-exception",
+  "kind": "external",
+  "packageType": "nonstandard",
+  "description": "Complete Ubuntu 24.04 Clang and LLVM 18 toolchain, development SDK, compiler runtime, libc++ and supporting tools.",
+  "tags": [
+    "clang",
+    "llvm",
+    "compiler",
+    "toolchain",
+    "external",
+    "full"
+  ],
+  "flags": [
+    "compiler-builtins-source"
+  ],
+  "author": "LLVM Project",
+  "homepage": "https://clang.llvm.org/",
+  "objects": [],
+  "linkLibraries": [
+    ":libclang-18.so.18",
+    ":libclang-cpp.so.18.1"
+  ],
+  "headerDirectories": [
+    "usr/lib/llvm-18/include",
+    "usr/lib/llvm-18/lib/clang/18/include"
+  ],
+  "cSourceFiles": [],
+  "cppSourceFiles": [],
+  "rustSourceFiles": [],
+  "objectFiles": [],
+  "constructors": [],
+  "destructors": [],
+  "displayName": "",
+  "icon": "",
+  "repositoryUrl": "https://github.com/yuyimimimi/pkgtool-lib.git",
+  "revision": 1,
+  "configuration": {
+    "schema": "pkgtool.package-configuration/v1",
+    "source": "kconfig-subset",
+    "sourceFile": "",
+    "header": "include/pkgtool_config/clang.h",
+    "options": []
+  }
+}
