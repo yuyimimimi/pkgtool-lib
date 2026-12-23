@@ -3,6 +3,6 @@
   "id": "pkgtool-lib",
   "name": "Pkgtool 公共软件包仓库",
   "description": "供 Pkgtool Gen3 软件包市场扫描、安装和更新的公共软件包集合。",
-  "packagesRoot": "packages",
+  "packagesRoot": "",
   "defaultBranch": "main"
 }

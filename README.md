@@ -6,17 +6,17 @@ Pkgtool 系列的公共软件包仓库，可作为 Pkgtool Gen3 的云端软件�
 
 ```text
 pkgtool-market.json
-packages/
-  <package-directory>/
-    pkgtool-package.pk3project
-    include/
-    src/
-    ...
+<package-name>-<version>/
+  pkgtool-package.pk3project
+  include/
+  src/
+  ...
 ```
 
 - `pkgtool-market.json` 描述仓库名称和软件包根目录。
-- `packages/<name>/pkgtool-package.pk3project` 是每个软件包的权威清单。
-- 每个软件包目录对应一个可由本地市场索引安装或更新的软件包。
+- 根目录直接使用 `<包名>-<版本号>` 命名软件包目录。
+- 每个目录内部与本地 `libraries/<包名>` 的软件包本体格式完全一致。
+- `pkgtool-package.pk3project` 是每个软件包的权威清单。
 - `.pkgtool/`、历史记录和本地 Git 元数据不会发布到公共仓库。
 
 ## 客户端策略
